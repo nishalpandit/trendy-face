@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fbf8f3;
+  --color-champagne: #ece0cf;
+  --color-rose: #a9645c;
+  --color-blush: #d9a79a;
+  --color-ink: #161211;
+  --color-mute: #6f6461;
+  --color-line: #e8ded2;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(40 24 20 / 0.04), 0 12px 32px -18px rgb(40 24 20 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(40 24 20 / 0.05), 0 28px 60px -28px rgb(40 24 20 / 0.34);
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--color-ivory); color: var(--color-ink); }
+h1, h2, h3 { letter-spacing: -0.032em; text-wrap: balance; }
+::selection { background: var(--color-blush); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-rose); outline-offset: 3px; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1360px] px-6 lg:px-10; }
+  .btn, .btn-dark, .btn-rose, .btn-line, .btn-light { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-dark { @apply bg-ink text-ivory hover:bg-rose; }
+  .btn-rose { @apply bg-rose text-white hover:bg-ink; }
+  .btn-line { @apply border border-line bg-white text-ink hover:border-ink; }
+  .btn-light { @apply bg-ivory text-ink hover:bg-blush; }
+  .card { @apply rounded-3xl border border-line bg-white shadow-soft; }
+  .field { @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm transition outline-none placeholder:text-mute/60 focus:border-rose focus:ring-4 focus:ring-rose/10; }
+  .label { @apply mb-1.5 block text-xs font-bold text-mute; }
+  .kicker { @apply text-sm font-bold text-rose; }
+}
+
+/* Masked line reveal used for kinetic headlines */
+.mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.mask > span { display: block; will-change: transform; }
+.rise .mask > span { animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes rise { from { transform: translateY(112%) rotate(3deg); } to { transform: none; } }
+.enter { animation: enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.tf-kenburns { animation: kenburns 18s ease-in-out infinite alternate; will-change: transform; }
+.hero-film .tf-kenburns, .reveal-film .tf-kenburns, .slide-media .tf-kenburns { animation: none; will-change: auto; }
+.hero-film { will-change: transform; }
+.reveal-film { will-change: clip-path; }
+@keyframes kenburns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+}
+
+.tilt { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+.tf-pin { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); border: 3px solid #fff; box-shadow: 0 8px 18px rgb(0 0 0 / 0.28); transition: transform 0.25s; color: #fff; font: 800 12px var(--font-sans); }
+.tf-pin b { transform: rotate(45deg); }
+.tf-pin.on { transform: rotate(-45deg) scale(1.35); }
+.tf-you { width: 18px; height: 18px; border-radius: 99px; background: var(--color-ink); border: 4px solid #fff; box-shadow: 0 0 0 8px rgb(169 100 92 / 0.25); }
+.leaflet-tile-pane { filter: saturate(0.35) sepia(0.18) brightness(1.03); }
+.leaflet-container { font-family: var(--font-sans); background: #efe9e0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
