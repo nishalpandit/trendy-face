@@ -1,11 +1,21 @@
 import axios from 'axios';
 import { addDays, BOOKING_WINDOW_DAYS, nowIST, type Category, type SalonSummary } from '@/lib/format';
 
-export const API_ORIGIN = (import.meta.env.VITE_API_ORIGIN || '').replace(/\/+$/, '');
+const configuredOrigin = (import.meta.env.VITE_API_ORIGIN ?? '').replace(/\/+$/, '');
+const DEFAULT_PROD_API_ORIGIN = 'https://trendyface.brightcodeapp.com';
+export const API_ORIGIN =
+  configuredOrigin ||
+  (import.meta.env.PROD &&
+  typeof window !== 'undefined' &&
+  window.location.origin !== DEFAULT_PROD_API_ORIGIN &&
+  !['127.0.0.1', 'localhost'].includes(window.location.hostname)
+    ? DEFAULT_PROD_API_ORIGIN
+    : '');
 
 export const http = axios.create({
   baseURL: API_ORIGIN,
   withCredentials: true,
+  headers: { Accept: 'application/json' },
 });
 
 export type Salon = {
